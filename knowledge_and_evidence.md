@@ -108,69 +108,84 @@ python3 main.py
 
 1. Examine the code for the `smiley.py` file and provide  an example of a variable of each of the following types and their corresponding values (`_` should be replaced with the appropriate values):
 
-   | Type                    | name       | value          |
-   | ----------              | ---------- | -------------- |
-   | built-in primitive type | _          |  _             |
-   | built-in composite type | _          |  _             |
-   | user-defined type       | _          |  _             |
+   | Type                    | name        | value                                 |
+   | ----------              |-------------|---------------------------------------|
+   | built-in primitive type | Y           | (255, 255, 0)                         |
+   | built-in composite type | self.pixels | (0, 0, 0),(255, 255, 0),(255, 255, 0) |
+   | user-defined type       | smiley      | smiley()                              |
 
 2. Fill in (`_`) the following table based on the code in `smiley.py`:
 
-   | Object                   | Type                    |
-   | ------------             | ----------------------- |
-   | self.pixels              | _                       |
-   | A member of self.pixels  | _                       |
-   | self                     | _                       |
+   | Object                   | Type   |
+   | ------------             |--------|
+   | self.pixels              | list   |
+   | A member of self.pixels  | tuple  |
+   | self                     | smiley |
 
 3. Examine the code for `smiley.py`, `sad.py`, and `happy.py`. Give an example of each of the following control structures using an example from **each** of these files. Include the first line and the line range:
 
-   | Control Flow | File       | First line  | Line range  |
-   | ------------ | ---------- | ----------- | ----------- |
-   |  sequence    |  _         | _           | _           |
-   |  selection   | _          | _           | _           |
-   |  iteration   | _          | _           | _           |
+   | Control Flow | File      | First line                                                    | Line range |
+   | ------------ |-----------|---------------------------------------------------------------|------------|
+   |  sequence    | smiley.py | Y = self.YELLOW                                               | 15         |
+   |  selection   | happy.py  | self.pixels[pixel] = self.BLANK if wide_open else self.YELLOW | 31         |
+   |  iteration   | sad.py    | for pixel in eyes:                                            | 25-30      |
 
 4. Though everything in Python is an object, it is sometimes said to have four "primitive" types. Examining the three files `smiley.py`, `sad.py`, and `happy.py`, identify which of the following types are used in any of these files, and give an example of each (use an example from the code, if applicable, otherwise provide an example of your own):
 
-   | Type                    | Used? | Example |
-   | ----------------------- | ----- | --------|
-   | int                     | _     | _          |
-   | float                   | _     | _          |
-   | str                     | _     | _          |
-   | bool                    | _     | _          |
+   | Type                    | Used? | Example               |
+   | ----------------------- |-------|-----------------------|
+   | int                     | yes   | self.pixels = [.....] |
+   | float                   | yes   | time.sleep(delay)     |
+   | str                     | no    | x=str(100)            |
+   | bool                    | yes   | wide_open             |
 
 5. Examining `smiley.py`, provide an example of a class variable and an instance variable (attribute). Explain **why** one is defined as a class variable and the other as an instance variable.
 
 > Your answer here
->
+> Class variables are used when you want the same value for every instance.In this case, the colors are fixed and are intended to be shared among all instances of the Smiley class.
+>Instance variables are used as they give each class object a unique state. For instance, each Smiley object needs its own SenseHat object to manage its display differently from others.
+
 
 6. Examine `happy.py`, and identify the constructor (initializer) for the `Happy` class:
    1. What is the purpose of a constructor (in general) and this one (in particular)?
 
    > Your answer here
-   >
+   >    def __init__(self):
+        super().__init__()
+
+        self.draw_mouth()
+        self.draw_eyes()
+    > It is used to set the attributes and the class.
+    > It is necessary to used it to be able to draw the mouth and eyes and also to ensure that the class is properly used.
 
    2. What statement(s) does it execute (consider the `super` call), and what is the result?
 
    > Your answer here
-   >
+   > super().__init__():It is used to set up the class and build the face with its colour
+   >self.draw_mouth(): Changes specific pixels to BLANK to form a mouth
+   >self.draw_eyes(): Changes specific pixels to BLANK to form eyes.
 
 ### Code style
 
 1. What code style is used in the code? Is it likely to be the same as the code style used in the SenseHat? Give to reasons as to why/why not:
    
 > Your answer here
->
+> The code in smiley.py, happy.py, and sad.py follows PEP 8
+> I think it will be different to the code of SenseHat due to complexity of the code that is the code of SenseHat used more advance code compare to the basis of PEP 8.
+
 
 2. List three aspects of this convention you see applied in the code.
 
 > Your answer here
->
+> Function 
+> Class
+> it follows PEP 8
 
 3. Give two examples of organizational documentation in the code.
 
 > Your answer here
->
+> Class declaration
+> Constant declaration
 
 ### Identifying and understanding classes
 
@@ -180,20 +195,27 @@ python3 main.py
   
   Use the following table for your answers:
 
-| Class Name | Super or Sub? | Direct parent(s) |
-| ---------- | ------------- | ---------------- |
-| NotReal    | Sub           | NotRealParent    |
-|   ...      |   ...         |      ...         |
+| Class Name | Super or Sub? | Direct parent(s)  |
+|------------|---------------|-------------------|
+| NotReal    | Sub           | NotRealParent     |
+| happy      | sub           | smiley, blinkable |
+| sad        | sub           | smiley            |
+| smiley     | super         |                   |
 
 2. Explain the concept of abstraction, giving an example from the project (note "implementing an ABC" is **not** in itself an example of abstraction). (Max 150 words)
 
 > Your answer here
->
+> Abstraction is a way of removing certain attributes to focus on the main details or importance.
+> draw_eyes is an abstraction. The user can call the draw_eyes without the necessary of understanding of how the pixel is changed.   
+
 
 3. What is the name of the process of deriving from base classes? What is its purpose in this project? (Max 150 words)
 
 > Your answer here
->
+> It is called as inheritance. Inheritance is the process of basing classes on other classes
+> The purpose in this project is to reuse the code and implement code easier while using the same base structure.
+> EXAMPLE : The Sad class inherits from Smiley, but is used to customise the mouth and eyes to create a sad face.
+
 
 ### Compare and contrast classes
 
@@ -201,28 +223,37 @@ Compare and contrast the classes Happy and Sad.
 
 1. What is the key difference between the two classes?
    > Your answer here
-   >
+> The Sad class creates a frowning smiley with a simple sad expression.
+> While the Happy class makes a smiling face that can blink that inherit from blinkable
+
 2. What are the key similarities?
    > Your answer here
-   >
+   > Both the Sad and Happy classes inherit from the Smiley class
+
 3. What difference stands out the most to you and why?
    > Your answer here
-   >
+   > The Happy class can blink, while the Sad class cannot.
+
 4. How does this difference affect the functionality of these classes
    > Your answer here
-   >
+   > The Happy class has a dynamic behavior — it can change its appearance over time making it interactive. 
+   > In contrast, the Sad class is static, meaning once it’s drawn, its expression stays the same.
 
 ### Where is the Sense(Hat) in the code?
 
 1. Which class(es) utilize the functionality of the SenseHat?
-   > Your answer here
-   >
+   > smiley class uses the functionality of SenseHat.
+   
 2. Which of these classes directly interact with the SenseHat functionalities?
    > Your answer here
-   >
+   > happy class
+
 3. Discuss the hiding of the SenseHAT in terms of encapsulation (100-200 Words)
    > Your answer here
-   >
+   > Encapsulation is bundling of data with methods that operate on that data and restrict direct access.
+   > It ensures that the functionality of the matrix is modified through the smiley class only.
+   > By encapsulating the SenseHat object within Smiley, other classes such as Happy and Sad can inherit the functionality directly.
+   
 
 ### Sad Smileys Can’t Blink (Or Can They?)
 
@@ -233,22 +264,28 @@ Unlike the `Happy` smiley, the current implementation of the `Sad` smiley does n
 1. Does the code's author believe that every `Smiley` should be able to blink? Explain.
 
 > Your answer here
->
+> Every smiley must be able to blink because while implementing the draw_eyes in both happy and sad class is that eyes has to do something.
+
 
 2. For those smileys that blink, does the author expect them to blink in the same way? Explain.
 
 > Your answer here
->
+> I think that the author will want all smiley to blink the same way so that to have the same consistency.
+> The process will be the same, firstly the eyes will be closed and then have a delay of 0.25s and then be open.
+
 
 3. Referring to the implementation of blink in the Happy and Sad Smiley classes, give a brief explanation of what polymorphism is.
 
 > Your answer here
->
+> Polymorphism literally means many forms.
+> This will allow both happy and sad class to use the blink() method, allowing the same method to act differently depending on the object it is used on.
+
 
 4. How is inheritance used in the blink method, and why is it important for polymorphism?
 
 > Your answer here
->
+> Inheritance lets happy class use methods from Smiley, while polymorphism ensures that if another subclass defines its own draw_eyes() or show() method, blink() will still work correctly.
+
 1. **Implement Blink in Sad Class:**
 
    - Create a new method called `blink` within the Sad class. Ensure you use the same method signature as in the Happy class:
@@ -259,7 +296,19 @@ Unlike the `Happy` smiley, the current implementation of the `Sad` smiley does n
    ```
 
 2. **Code Implementation:** Implement the code that allows the Sad smiley to blink. Use the implementation from the Happy Smiley as a reference. Ensure your new method functions similarly by controlling the blink duration through the `delay` argument.
+  
+3. def blink(self, delay=0.25):
+        """
+       Blinks the smiley's eyes once
 
+        :param delay: Delay between blinks (in seconds)
+        """
+        self.draw_eyes(wide_open=False)
+        self.show()
+        time.sleep(delay)
+        self.draw_eyes(wide_open=True)
+        self.show()
+4. 
 3. **Testing the Implementation:**
 
 - Test the new blink functionality on your Raspberry Pi or within the Python classes provided. You might need to adjust the `main.py` script to incorporate Sad Smiley's new blinking capability.
@@ -267,10 +316,14 @@ Unlike the `Happy` smiley, the current implementation of the `Sad` smiley does n
 Include a screenshot of the sad smiley or the modified `main.py`:
 
 ![Sad Smiley Blinking](screenshots/sad_blinking.png)
+![img.png](img.png)
+![img_1.png](img_1.png)
 
 - Observe and document the Sad smiley as it blinks its eyes. Describe any adjustments or issues encountered during implementation.
 
   > Your answer here
+> I had to implement blink in sad class
+> Then adjust the main.py to be able to run the sad class 
 
   ### If It Walks Like a Duck…
 
@@ -278,23 +331,31 @@ Include a screenshot of the sad smiley or the modified `main.py`:
 
   1. **Class Type Analysis:** What kind of class is `Blinkable`? Inspect its superclass for clues about its classification.
 
-     > Your answer here
+> Your answer here
+> Blinkable is a mixin class.
+> It likely inherits directly from object.
 
   2. **Class Implementation:** `Blinkable` is a class intended to be implemented by other classes. What generic term describes this kind of class, which is designed for implementation by others? **Clue**: Notice the lack of any concrete implementation and the naming convention.
 
-  > Your answer here
-
+> Your answer here
+> Blinkable is an abstract class, meaning that it is meant to be implemented and inherited by other classes rather than utilized independently.
+ 
   3. **OO Principle Identification:** Regarding your answer to question (2), which Object-Oriented (OO) principle does this represent? Choose from the following and justify your answer in 1-2 sentences: Abstraction, Polymorphism, Inheritance, Encapsulation.
 
-  > Your answer here
+> Your answer here
+> Inheritance because sad class use it without the blinkable.
+> The Sad class reuses from its parent class Smiley to implement blinking, which demonstrates extending behavior from a superclass
 
   4. **Implementation Flexibility:** Explain why you could grant the Sad Smiley a blinking feature similar to the Happy Smiley's implementation, even without directly using `Blinkable`.
 
-  > Your answer here
-
+> Your answer here
+>I can grant the Sad smiley the ability to blink by manually adding the blink() method to the class, as all comes from the smiley class
+  
   5. **Concept and Language Specificity:** In relation to your response to question (4), what is this capability known as, and why is it feasible in Python and many other dynamically typed languages but not in most statically typed programming languages like C#? **Clue** This concept is hinted at in the title of this section.
 
-  > Your answer here
+> Your answer here
+> This capability is known as Duck Typing.
+> We don’t have to declare what type a variable is. As long as the object has the correct method or attribute, it will work.
 
   ***
 
@@ -308,18 +369,33 @@ Include a screenshot of the sad smiley or the modified `main.py`:
 
      1. Which colors are defined and in which class(s)?
         > Your answer here
+        >  class Smiley:
+             WHITE = (255, 255, 255)
+             GREEN = (0, 255, 0)
+             RED = (255, 0, 0)
+             YELLOW = (255, 255, 0)
+             BLANK = (0, 0, 0)
+
      2. What type of variables hold these colors? Are the values expected to change during the program's execution? Explain your answer.
         > Your answer here
+        > The color values in the Smiley class are stored in class variables
+        > NO, it does not need to change. They represent standard colors used to draw the smileys and if they changed there might be difference in the emoji face.
+     
      3. Add the color blue to the appropriate class using the appropriate format and values.
+     >class Smiley:
+          BLUE = (0, 0, 255)
 
   2. **Usage of Color Variables:**
 
      1. In which classes are the color variables used?
         > Your answer here
+        >smiley class, sad class, happy class
 
   3. **Simple Method to Change Colors:**
   4. What is the easiest way you can think to change the smileys to green? Easiest, not necessarily the best!
      > Your answer here
+     > Y = self.GREEN
+       O = self.GREEN  
 
   Here's a revised version of the "Flexible Colors – Step 1" section for the smiley project, incorporating your specifications for formatting and content updates:
 
@@ -332,6 +408,9 @@ Include a screenshot of the sad smiley or the modified `main.py`:
   2. **Refactor subclasses to use the `complexion` method:** Modify any subclass that directly accesses the color variable to instead utilize the new `complexion` method. This ensures that color handling is centralized and can be easily modified in the future.
 
   3. **Determine the applicable Object-Oriented principle:** Consider whether Abstraction, Polymorphism, Inheritance, or Encapsulation best applies to the modifications made in this step.
+      > Encapsulation
+      > By refactoring the subclasses to use the complexion() method instead of directly accessing self.YELLOW, the internal representation of the smiley’s color is hidden.
+     
 
   4. **Verify the implementation:** Ensure that the modifications function as expected. The smileys should still display in yellow, confirming that the new method correctly replaces the direct color references.
 
@@ -350,7 +429,7 @@ Include a screenshot of the sad smiley or the modified `main.py`:
   4. **Bulk rename:** We want to update our grid to use the value of complexion, but we have so many `Y`'s in the grid. Use your IDE's refactoring tool to rename all instances of the **symbol** `Y` to `X`. Where `X` is the value of the `complexion` variable. Include a screenshot evidencing you have found the correct refactor tool and the changes made.
 
   ![Bulk Rename](screenshots/bulk_rename.png)
-
+![img_2.png](img_2.png)
   5. **Update the `complexion` method:** Adjust this method to return `self.my_complexion`, ensuring that whatever color is assigned during instantiation is what the smiley displays.
 
   6. **Verification:** Run the updated code to confirm that Smileys still defaults to yellow unless specified otherwise.
@@ -366,7 +445,7 @@ Include a screenshot of the sad smiley or the modified `main.py`:
      ```
 
   2. **Test color functionality for the Sad smiley:** Execute the program to verify that the Sad smiley now appears blue.
-
+![img_3.png](img_3.png)
   3. **Ensure the Happy smiley remains yellow:** Confirm that changes to the Sad smiley do not affect the default color of the Happy smiley, which should still display in yellow.
 
   4. **Design and Implement An Angry Smiley:** Create an Angry smiley class that inherits from the `Smiley` class. Set the color of the Angry smiley to red by passing `self.RED` as the `complexion` argument in the superclass call.
